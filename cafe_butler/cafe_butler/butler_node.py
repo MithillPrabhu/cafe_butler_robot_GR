@@ -161,7 +161,6 @@ class ButlerNode(Node):
         msg.pose.covariance[0] = msg.pose.covariance[7] = 0.25
         msg.pose.covariance[35] = 0.07
         for _ in range(3):
-            msg.header.stamp = self.get_clock().now().to_msg()
             self.pose_pub.publish(msg)
             time.sleep(0.5)
 
@@ -170,7 +169,7 @@ class ButlerNode(Node):
         x, y, yaw = self.locations[name]
         goal = NavigateToPose.Goal()
         goal.pose.header.frame_id = 'map'
-        goal.pose.header.stamp = self.get_clock().now().to_msg()
+        # stamp left at 0 = use the latest transform (works with sim and real time)
         goal.pose.pose.position.x, goal.pose.pose.position.y = x, y
         goal.pose.pose.orientation.z = math.sin(yaw / 2.0)
         goal.pose.pose.orientation.w = math.cos(yaw / 2.0)
