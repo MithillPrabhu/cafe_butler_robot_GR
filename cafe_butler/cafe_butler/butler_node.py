@@ -54,6 +54,7 @@ class ButlerNode(Node):
         self.delivered = []
         self.undelivered = []
         self.confirmed_at = None
+        self.localized = False
         self.state = 'STARTING'
         self.target = ''
 
@@ -67,6 +68,8 @@ class ButlerNode(Node):
         self.create_service(Confirm, 'butler/confirm', self.on_confirm, callback_group=group)
         self.status_pub = self.create_publisher(ButlerStatus, 'butler/status', 10)
         self.pose_pub = self.create_publisher(PoseWithCovarianceStamped, 'initialpose', 10)
+        self.create_subscription(PoseWithCovarianceStamped, 'amcl_pose', self.on_amcl_pose, 10,
+                                 callback_group=group)
         self.create_timer(0.5, self.publish_status, callback_group=group)
 
         threading.Thread(target=self.mission_loop, daemon=True).start()
@@ -111,6 +114,9 @@ class ButlerNode(Node):
         response.message = f'Confirmation received at {request.location}'
         self.get_logger().info(response.message)
         return response
+
+    def on_amcl_pose(self, _msg):
+        self.localized = True
 
     # ------------------------------------------------------------------ helpers
     def set_state(self, state, target=''):
@@ -221,9 +227,13 @@ class ButlerNode(Node):
 
     # ------------------------------------------------------------------ mission
     def mission_loop(self):
+        # AMCL needs a start pose before Nav2 can activate, so localize first
+        self.set_state('LOCALIZING', 'home')
+        while rclpy.ok() and not self.localized:
+            self.set_initial_pose()
+            time.sleep(1.0)
         self.set_state('WAITING_FOR_NAV2')
         self.nav.wait_for_server()
-        self.set_initial_pose()
         self.set_state('IDLE', 'home')
         while rclpy.ok():
             if self.has_orders():

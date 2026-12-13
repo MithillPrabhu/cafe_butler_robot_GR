@@ -21,9 +21,10 @@ def generate_launch_description():
         PythonLaunchDescriptionSource(os.path.join(nav2_dir, 'launch', 'bringup_launch.py')),
         launch_arguments={
             'map': os.path.join(cafe_dir, 'maps', 'cafe.yaml'),
-            'params_file': os.path.join(tb3_nav_dir, 'param', 'burger.yaml'),
+            'params_file': os.path.join(cafe_dir, 'config', 'nav2_params.yaml'),
             'use_sim_time': 'True',
             'autostart': 'True',
+            'use_composition': 'False',
         }.items())
 
     rviz = IncludeLaunchDescription(
