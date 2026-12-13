@@ -1,0 +1,82 @@
+Waiting for the butler...
+
+========== TEST 1 ==========
+Single order, no confirmation needed: home > kitchen > table1 > home
+    Host places order for tables [1]
+    Delivered [1] (expected [1]), returned [] (expected [])
+TEST 1: PASS
+
+========== TEST 2 ==========
+Nobody attends: robot waits for confirmation, then returns home after timeout
+    Host places order for tables [1]
+    Delivered [] (expected []), returned [] (expected [])
+TEST 2: PASS
+
+========== TEST 3a ==========
+No confirmation at the kitchen: timeout > home
+    Host places order for tables [2]
+    Delivered [] (expected []), returned [] (expected [])
+TEST 3a: PASS
+
+========== TEST 3b ==========
+Food collected, no confirmation at table3: timeout > kitchen > home
+    Host places order for tables [3]
+    kitchen confirms
+    Delivered [] (expected []), returned [3] (expected [3])
+TEST 3b: PASS
+
+========== TEST 4a ==========
+Order cancelled while going to the table: > kitchen > home
+    Host places order for tables [2]
+    kitchen confirms
+    Host cancels table 2
+    Delivered [] (expected []), returned [2] (expected [2])
+TEST 4a: PASS
+
+========== TEST 4b ==========
+Order cancelled while going to the kitchen: > home
+    Host places order for tables [2]
+    Host cancels table 2
+    Delivered [] (expected []), returned [] (expected [])
+TEST 4b: PASS
+
+========== TEST 5 ==========
+Multiple orders, all confirmed: kitchen > table1 > table2 > table3 > home
+    Host places order for tables [1, 2, 3]
+    kitchen confirms
+    table1 confirms
+    table2 confirms
+    table3 confirms
+    Delivered [1, 2, 3] (expected [1, 2, 3]), returned [] (expected [])
+TEST 5: PASS
+
+========== TEST 6 ==========
+Multiple orders, table1 does not confirm: skip it > table2 > table3 > kitchen > home
+    Host places order for tables [1, 2, 3]
+    kitchen confirms
+    table2 confirms
+    table3 confirms
+    Delivered [2, 3] (expected [2, 3]), returned [1] (expected [1])
+TEST 6: PASS
+
+========== TEST 7 ==========
+Multiple orders, table2 cancelled: table1 > table3 > kitchen > home
+    Host places order for tables [1, 2, 3]
+    kitchen confirms
+    Host cancels table 2
+    table1 confirms
+    table3 confirms
+    Delivered [1, 3] (expected [1, 3]), returned [2] (expected [2])
+TEST 7: PASS
+
+========== SUMMARY ==========
+  Test 1   PASS  Single order, no confirmation needed: home > kitchen > table1 > home
+  Test 2   PASS  Nobody attends: robot waits for confirmation, then returns home after timeout
+  Test 3a  PASS  No confirmation at the kitchen: timeout > home
+  Test 3b  PASS  Food collected, no confirmation at table3: timeout > kitchen > home
+  Test 4a  PASS  Order cancelled while going to the table: > kitchen > home
+  Test 4b  PASS  Order cancelled while going to the kitchen: > home
+  Test 5   PASS  Multiple orders, all confirmed: kitchen > table1 > table2 > table3 > home
+  Test 6   PASS  Multiple orders, table1 does not confirm: skip it > table2 > table3 > kitchen > home
+  Test 7   PASS  Multiple orders, table2 cancelled: table1 > table3 > kitchen > home
+  9/9 passed
