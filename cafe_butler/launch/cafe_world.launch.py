@@ -16,16 +16,15 @@ def generate_launch_description():
     gzserver = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(gazebo_ros_dir, 'launch', 'gzserver.launch.py')),
         launch_arguments={'world': world}.items())
-
     gzclient = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(gazebo_ros_dir, 'launch', 'gzclient.launch.py')))
-
     robot_state_publisher = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(os.path.join(tb3_gazebo_dir, 'launch', 'robot_state_publisher.launch.py')),
+        PythonLaunchDescriptionSource(
+            os.path.join(tb3_gazebo_dir, 'launch', 'robot_state_publisher.launch.py')),
         launch_arguments={'use_sim_time': 'true'}.items())
-
     spawn_robot = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(os.path.join(tb3_gazebo_dir, 'launch', 'spawn_turtlebot3.launch.py')),
+        PythonLaunchDescriptionSource(
+            os.path.join(tb3_gazebo_dir, 'launch', 'spawn_turtlebot3.launch.py')),
         launch_arguments={'x_pose': '0.0', 'y_pose': '0.0'}.items())
 
     return LaunchDescription([gzserver, gzclient, robot_state_publisher, spawn_robot])

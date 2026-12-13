@@ -1,0 +1,5 @@
+# One or more table numbers, e.g. [1] or [1, 2, 3]
+int32[] tables
+---
+bool accepted
+string message

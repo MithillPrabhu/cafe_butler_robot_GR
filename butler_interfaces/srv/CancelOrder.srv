@@ -1,0 +1,5 @@
+# Table number to cancel. 0 cancels every order.
+int32 table
+---
+bool success
+string message

@@ -1,0 +1,5 @@
+# Where the confirmation comes from: "kitchen", "table1", "table2", ...
+string location
+---
+bool success
+string message

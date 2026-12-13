@@ -1,0 +1,14 @@
+# Cafe layout and butler behaviour. Edit poses here, not in code.
+# Each location: [x, y, yaw] in the map frame (metres, radians).
+butler_node:
+  ros__parameters:
+    confirmation_timeout: 15.0     # seconds to wait at kitchen / table
+    require_confirmation: true     # false = milestone 1 (no confirmation)
+    stop_time: 2.0                 # pause at a stop when no confirmation is needed
+    optimize_route: true           # nearest-table-first delivery order
+    location_names: ["home", "kitchen", "table1", "table2", "table3"]
+    home:    [0.0, 0.0, 0.0]
+    kitchen: [0.0, 2.6, 1.57]
+    table1:  [-1.5, 1.5, 3.14]
+    table2:  [1.5, 1.5, 0.0]
+    table3:  [1.5, -1.0, 0.0]
