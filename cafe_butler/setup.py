@@ -27,6 +27,7 @@ setup(
     entry_points={
         'console_scripts': [
             'butler_node = cafe_butler.butler_node:main',
+            'run_tests = cafe_butler.test_scenarios:main',
         ],
     },
 )
